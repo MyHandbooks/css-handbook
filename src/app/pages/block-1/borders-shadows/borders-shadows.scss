@@ -86,7 +86,8 @@
 // ==========================================================================
 
 .shadow-syntax-box {
-  background-color: $color-gray-900;
+  background-color: var(--code-surface);
+  border: 1px solid $color-gray-200;
   border-radius: $radius-md;
   padding: 1.25rem;
   margin-top: 1rem;
@@ -101,7 +102,7 @@
     box-shadow: none;
 
     code {
-      color: $color-white;
+      color: var(--code-surface-text);
       background-color: transparent;
       padding: 0;
       font-size: 0.95rem;
@@ -111,7 +112,7 @@
   .syntax-param {
     color: $color-code-variable;
     font-weight: 600;
-    border-bottom: 1px dotted rgba($color-code-variable, 0.4);
+    border-bottom: 1px dotted color-mix(in srgb, #{$color-code-variable} 40%, transparent);
     padding-bottom: 1px;
   }
 }

@@ -22,7 +22,7 @@
 
   &:focus {
     border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, #{$color-primary} 10%, transparent);
   }
 }
 
@@ -44,7 +44,7 @@
 
   &:focus {
     border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, #{$color-primary} 10%, transparent);
   }
 }
 

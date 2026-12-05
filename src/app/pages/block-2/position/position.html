@@ -1,13 +1,23 @@
 <div class="topic-container">
 
   <header class="topic-header">
-    <h1>10. Позиционирование (position, z-index)</h1>
+    <h1>12. Позиционирование (position, z-index)</h1>
     <p class="lead">Свойство <code>position</code> определяет, как элемент размещается на веб-странице и как он взаимодействует с естественным потоком документа. Поиграйте с режимами ниже, чтобы понять разницу между физическим сдвигом и выходом из потока!</p>
   </header>
 
+  <app-cheat-sheet [items]="cheatSheetItems" />
+
   <!-- Интерактивная песочница -->
   <section class="topic-section">
-    <app-playground [code]="code()" theme="primary">
+    <app-playground
+      [code]="code()"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="reset()"
+      theme="primary"
+    >
       
       <!-- Пульт управления параметрами -->
       <div controls>
@@ -106,7 +116,7 @@
           <!-- Дополнительный контент для демонстрации скролла и sticky -->
           @if (enableScroll()) {
             <div class="scroll-filler-text">
-              <p>⬇️ Листайте ниже ⬇️</p>
+              <p>Листайте ниже</p>
               <p>Относительно родительского контейнера этот блок плавно уходит вверх, но синий элемент останется прикрепленным к верхней части, пока не закончится высота родителя.</p>
               <p>Это классический паттерн для плавающих заголовков таблиц, боковых меню или шапок сайтов.</p>
               <p>Конец демонстрационной области скролла.</p>

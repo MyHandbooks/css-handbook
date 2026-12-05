@@ -66,10 +66,10 @@ export class CodeBlock {
     // 3. Значения: то, что лежит между двоеточием и точкой с запятой
     result = result.replace(/:\s*([^;]+);/g, ': <span class="token-value">$1</span>;');
 
-    // 4. Находим HEX-коды цветов и красим их текст в этот же цвет
+    // 4. Находим HEX-коды цветов и добавляем перед ними VS Code-квадратик превью
     result = result.replace(
       /(#[0-9a-fA-F]{3,6})/g,
-      '<span class="token-color" style="color: $1; text-shadow: 0 0 1px rgba(255,255,255,0.8);">$1</span>',
+      '<span class="token-color"><span class="token-color-swatch" style="background-color: $1;"></span>$1</span>',
     );
 
     // 5. Переменные CSS var(--name)
@@ -78,26 +78,15 @@ export class CodeBlock {
     return result;
   }
 
-  // Парсер HTML-кода
+  // Парсер HTML-кода (однопроходный токенизатор тегов)
   private highlightHtml(text: string): string {
-    let result = text;
-
-    // 1. Теги: &lt;tag или &lt;/tag
-    result = result.replace(/(&lt;\/?[a-zA-Z0-9\-]+)/g, '<span class="token-tag">$1</span>');
-
-    // 2. Атрибуты: имя_атрибута=
-    result = result.replace(/([a-zA-Z0-9\-]+)=/g, '<span class="token-attr">$1</span>=');
-
-    // 3. Значения атрибутов (строки в кавычках)
-    result = result.replace(/(&quot;[^&]+&quot;)/g, '<span class="token-string">$1</span>');
-
-    // 4. HEX-коды внутри инлайновых стилей HTML
-    result = result.replace(
-      /(#[0-9a-fA-F]{3,6})/g,
-      '<span class="token-color" style="color: $1; text-shadow: 0 0 1px rgba(255,255,255,0.8);">$1</span>',
-    );
-
-    return result;
+    return text.replace(/(&lt;\/?[a-zA-Z0-9\-]+)([^&]*?)(\/?&gt;)/g, (_, tagOpen, attrs, tagClose) => {
+      const highlightedAttrs = attrs.replace(
+        /([a-zA-Z0-9\-]+)(=)(&quot;[^&]*?&quot;)/g,
+        '<span class="token-attr">$1</span>$2<span class="token-string">$3</span>',
+      );
+      return `<span class="token-tag">${tagOpen}</span>${highlightedAttrs}<span class="token-tag">${tagClose}</span>`;
+    });
   }
 
   copyToClipboard(): void {

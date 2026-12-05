@@ -3,13 +3,13 @@
 
 .sandbox-layout {
   display: grid;
-  grid-template-columns: 250px 1.2fr 1fr;
+  grid-template-columns: 240px minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 1.25rem;
   margin-bottom: 2rem;
   align-items: stretch;
 
-  // Переход в одну колонку на планшетах и ниже
-  @include tablet {
+  // Переход в одну колонку на ноутбуках и ниже
+  @include laptop {
     grid-template-columns: 1fr;
   }
 }
@@ -17,6 +17,7 @@
 .sandbox-column {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .sandbox-column-header {
@@ -95,8 +96,8 @@
   transform: scale(0.85);
   font-size: 0.65rem;
   font-weight: 700;
-  color: $color-white;
-  background-color: $color-success;
+  color: #ffffff;
+  background-color: #16825d;
   padding: 1px 6px;
   border-radius: 10px;
   transition: all $transition-fast;
@@ -109,27 +110,40 @@
   font-size: 0.8rem;
   padding: 0.15rem 0.5rem;
   border-radius: $radius-sm;
-  color: $color-white;
+  color: #ffffff;
 
-  &.badge-universal { background-color: $color-primary; }
-  &.badge-type { background-color: $color-gray-600; }
-  &.badge-class { background-color: $color-success; }
-  &.badge-id { background-color: $color-warning; }
-  &.badge-attr { background-color: $color-accent; }
-  &.badge-group { background-color: $color-gray-900; }
+  &.badge-universal { background-color: #1d4ed8; }
+  &.badge-type { background-color: #4b5563; }
+  &.badge-class { background-color: #15803d; }
+  &.badge-id { background-color: #b45309; }
+  &.badge-attr { background-color: #6d28d9; }
+  &.badge-group { background-color: #374151; }
 }
 
 .preview-container {
+  --dom-tag: #0451a5;
+  --dom-attr: #e50000;
+  --dom-val: #a31515;
+  --dom-meta: #6e7681;
+
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  background-color: #1e1e1e;
-  border: 1px solid $color-gray-900;
+  background-color: $color-surface;
+  border: 1px solid $color-gray-200;
   border-radius: $radius-md;
   padding: 1.25rem;
   height: 100%;
   box-sizing: border-box;
   overflow-x: auto; // Защита от вылета длинных строк кода на мобильных
+
+  :host-context([data-theme='dark']) & {
+    --dom-tag: #569cd6;
+    --dom-attr: #9cdcfe;
+    --dom-val: #ce9178;
+    --dom-meta: #858585;
+    background-color: #181818;
+  }
 
   @include phone {
     padding: 0.75rem;
@@ -140,34 +154,34 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  flex-wrap: nowrap; // Код в инспекторе не должен рваться
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
   border-radius: $radius-sm;
   border: 1px solid transparent;
-  padding: 0.35rem 0.6rem;
+  padding: 0.4rem 0.65rem;
   transition: all $transition-normal;
-  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .dom-meta, .dom-meta-closing {
   font-family: $font-code;
   font-size: 0.8rem;
-  color: #858585;
+  color: var(--dom-meta);
   user-select: none;
   display: inline-flex;
   gap: 2px;
 
   .tag-name {
-    color: #569cd6;
+    color: var(--dom-tag);
     font-weight: 600;
   }
 
   .attr-name {
-    color: #9cdcfe;
+    color: var(--dom-attr);
   }
 
   .attr-val {
-    color: #ce9178;
+    color: var(--dom-val);
   }
 }
 
@@ -176,7 +190,7 @@
   align-items: center;
 
   .preview-title {
-    color: $color-white;
+    color: $color-gray-900;
     font-size: 1.05rem;
     margin: 0;
     display: inline;
@@ -186,7 +200,7 @@
   }
 
   .preview-text {
-    color: #d4d4d4;
+    color: $color-gray-700;
     font-size: 0.85rem;
     margin: 0;
     display: inline;
@@ -199,9 +213,9 @@
     font-size: 0.75rem;
     font-weight: 600;
     border-radius: $radius-sm;
-    background-color: #333333;
-    border: 1px solid #555555;
-    color: $color-white;
+    background-color: $color-gray-100;
+    border: 1px solid $color-gray-300;
+    color: $color-gray-900;
     margin: 0;
     display: inline-block;
     line-height: 1;
@@ -210,9 +224,9 @@
 }
 
 @mixin highlight-matched-line($bg-color, $border-color) {
-  background-color: rgba($bg-color, 0.08);
+  background-color: color-mix(in srgb, #{$bg-color} 12%, transparent);
   border: 1px dashed $border-color;
-  box-shadow: 0 0 10px rgba($bg-color, 0.08);
+  box-shadow: 0 0 10px color-mix(in srgb, #{$bg-color} 10%, transparent);
 }
 
 .preview-container.active-universal .dom-item {
@@ -223,10 +237,10 @@
   .p-regular-item, .p-class-item, .p-id-item {
     @include highlight-matched-line($color-warning, $color-warning);
     .tag-name {
-      color: $color-warning;
-      text-shadow: 0 0 8px rgba($color-warning, 0.5);
+      color: $color-warning-dark;
+      font-weight: 700;
     }
-    .preview-text { color: $color-warning-light; }
+    .preview-text { color: $color-warning-deep; font-weight: 600; }
   }
 }
 
@@ -234,33 +248,31 @@
   @include highlight-matched-line($color-success, $color-success);
   .attr-name, .attr-val {
     color: $color-success;
-    text-shadow: 0 0 8px rgba($color-success, 0.5);
     font-weight: 700;
   }
-  .preview-text { color: $color-success-light; font-weight: 600; }
+  .preview-text { color: $color-success-dark; font-weight: 600; }
 }
 
 .preview-container.active-id .p-id-item {
   @include highlight-matched-line($color-warning, $color-warning);
   .attr-name, .attr-val {
-    color: $color-warning;
-    text-shadow: 0 0 8px rgba($color-warning, 0.5);
+    color: $color-warning-dark;
     font-weight: 700;
   }
-  .preview-text { color: $color-warning-light; font-style: italic; }
+  .preview-text { color: $color-warning-deep; font-style: italic; font-weight: 600; }
 }
 
 .preview-container.active-attribute .button-item {
   @include highlight-matched-line($color-accent, $color-accent);
   .attr-name, .attr-val {
     color: $color-accent;
-    text-shadow: 0 0 8px rgba($color-accent, 0.5);
     font-weight: 700;
   }
   .preview-btn {
-    background-color: $color-accent;
-    border-color: $color-accent;
-    box-shadow: 0 0 10px rgba($color-accent, 0.4);
+    background-color: #6d28d9;
+    border-color: #6d28d9;
+    color: #ffffff;
+    box-shadow: 0 0 10px color-mix(in srgb, #{$color-accent} 35%, transparent);
   }
 }
 
@@ -268,7 +280,6 @@
   @include highlight-matched-line($color-primary, $color-primary);
   .tag-name {
     color: $color-primary;
-    text-shadow: 0 0 8px rgba($color-primary, 0.5);
     font-weight: 700;
   }
   .preview-title, .preview-btn { text-transform: uppercase; letter-spacing: 0.5px; }
@@ -422,7 +433,7 @@
 
   &.success-card {
     border-color: $color-success-100;
-    background-color: rgba($color-success, 0.02);
+    background-color: color-mix(in srgb, #{$color-success} 2%, transparent);
 
     h4 {
       color: $color-success-hover;
@@ -484,14 +495,14 @@
 
   // Подсветка строки !important как абсолютного перекрытия
   .row-important {
-    background-color: rgba($color-warning, 0.05);
+    background-color: color-mix(in srgb, #{$color-warning} 5%, transparent);
     
     td {
-      border-bottom-color: rgba($color-warning, 0.2);
+      border-bottom-color: color-mix(in srgb, #{$color-warning} 20%, transparent);
     }
 
     &:hover {
-      background-color: rgba($color-warning, 0.08);
+      background-color: color-mix(in srgb, #{$color-warning} 8%, transparent);
     }
 
     code {

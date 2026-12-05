@@ -3,6 +3,7 @@ export interface NavigationItem {
   title: string;
   route: string;
   keywords: string[];
+  planned?: boolean;
 }
 
 export interface NavigationSection {
@@ -10,13 +11,20 @@ export interface NavigationSection {
   items: NavigationItem[];
 }
 
+export interface NavigationContext {
+  sectionTitle: string;
+  current: NavigationItem;
+  prev: NavigationItem | null;
+  next: NavigationItem | null;
+}
+
 export const NAVIGATION_CONFIG: NavigationSection[] = [
   {
-    title: 'Раздел 1: Базовая разметка и оформление',
+    title: 'Раздел 1: Основы и каскад',
     items: [
       {
         id: '1',
-        title: 'Введение и базовые концепции',
+        title: 'Введение, каскад и @layer',
         route: 'introduction',
         keywords: [
           'анатомия',
@@ -26,11 +34,12 @@ export const NAVIGATION_CONFIG: NavigationSection[] = [
           'external',
           'каскад',
           'наследование',
+          '@layer',
         ],
       },
       {
         id: '2',
-        title: 'Селекторы, приоритет и CSS Nesting',
+        title: 'Селекторы, приоритет, Nesting и :has()',
         route: 'selectors',
         keywords: [
           'селектор',
@@ -38,171 +47,186 @@ export const NAVIGATION_CONFIG: NavigationSection[] = [
           'класс',
           'id',
           'атрибут',
-          'группировка',
           'специфичность',
           'приоритет',
           'вложенность',
+          'nesting',
+          ':has',
         ],
       },
       {
         id: '3',
-        title: 'Блочная модель и поток (display, width, height)',
-        route: 'display',
-        keywords: ['block', 'inline', 'inline-block', 'none', 'visibility', 'поток', 'размеры'],
-      },
-      {
-        id: '4',
-        title: 'Отступы (margin, padding, схлопывание)',
-        route: 'box-model',
-        keywords: ['padding', 'margin', 'box-sizing', 'content-box', 'border-box', 'схлопывание'],
-      },
-      {
-        id: '5',
         title: 'Обнуляющие стили (Reset и Normalize)',
         route: 'css-resets',
         keywords: ['reset', 'normalize', 'сброс стилей', 'универсальный селектор'],
       },
       {
-        id: '6',
-        title: 'Шрифты (font-family, @font-face)',
-        route: 'fonts',
-        keywords: ['шрифты', 'font-family', 'font-face', 'font-weight', 'подключение шрифтов'],
-      },
-      {
-        id: '7',
-        title: 'Цвета в CSS (HEX, RGB, HSL)',
-        route: 'colors',
-        keywords: ['hex', 'rgb', 'rgba', 'hsl', 'hsla', 'currentcolor', 'прозрачность', 'цвет'],
-      },
-      {
-        id: '8',
-        title: 'Фоновые изображения и градиенты',
-        route: 'background',
-        keywords: ['background', 'background-image', 'linear-gradient', 'radial-gradient', 'фоны'],
-      },
-      {
-        id: '9',
-        title: 'Рамки, контуры и тени',
-        route: 'borders-shadows',
-        keywords: [
-          'border',
-          'outline',
-          'box-shadow',
-          'text-shadow',
-          'border-radius',
-          'тени',
-          'рамка',
-        ],
+        id: '4',
+        title: 'Единицы измерения (px, %, rem, em, dvh, ch)',
+        route: 'units',
+        keywords: ['px', 'em', 'rem', 'percent', 'vw', 'vh', 'dvh', 'svh', 'ch', 'относительные'],
       },
     ],
   },
   {
-    title: 'Раздел 2: Позиционирование и сетки',
+    title: 'Раздел 2: Блочная модель и поток',
     items: [
       {
+        id: '5',
+        title: 'Поток и display (block, inline, flow-root)',
+        route: 'display',
+        keywords: ['block', 'inline', 'inline-block', 'flow-root', 'none', 'поток', 'размеры'],
+      },
+      {
+        id: '6',
+        title: 'Блочная модель (box-sizing, margin, padding)',
+        route: 'box-model',
+        keywords: ['padding', 'margin', 'box-sizing', 'content-box', 'border-box', 'схлопывание'],
+      },
+      {
+        id: '7',
+        title: 'Переполнение и видимость (overflow, opacity)',
+        route: 'overflow',
+        keywords: ['overflow', 'clip', 'text-overflow', 'opacity', 'visibility', 'переполнение'],
+      },
+    ],
+  },
+  {
+    title: 'Раздел 3: Типографика, цвет и декор',
+    items: [
+      {
+        id: '8',
+        title: 'Шрифты и типографика (@font-face, line-height)',
+        route: 'fonts',
+        keywords: ['шрифты', 'font-family', 'font-face', 'font-weight', 'line-height'],
+      },
+      {
+        id: '9',
+        title: 'Цвета в CSS (HEX, RGB, HSL, OKLCH)',
+        route: 'colors',
+        keywords: ['hex', 'rgb', 'hsl', 'oklch', 'color-mix', 'light-dark', 'currentcolor'],
+      },
+      {
         id: '10',
-        title: 'Позиционирование (position, z-index)',
-        route: 'position',
-        keywords: [
-          'static',
-          'relative',
-          'absolute',
-          'fixed',
-          'sticky',
-          'z-index',
-          'контекст наложения',
-        ],
+        title: 'Фоновые изображения и градиенты',
+        route: 'background',
+        keywords: ['background', 'background-image', 'linear-gradient', 'radial-gradient', 'conic-gradient'],
       },
       {
         id: '11',
-        title: 'Единицы измерения (px, %, em, rem, vh, vw)',
-        route: 'units',
-        keywords: ['px', 'em', 'rem', 'percent', 'vw', 'vh', 'относительные', 'абсолютные'],
+        title: 'Рамки, контуры и тени',
+        route: 'borders-shadows',
+        keywords: ['border', 'outline', 'box-shadow', 'text-shadow', 'border-radius', 'тени', 'рамка'],
       },
+    ],
+  },
+  {
+    title: 'Раздел 4: Раскладки и позиционирование',
+    items: [
       {
         id: '12',
-        title: 'Flexbox Layout',
-        route: 'flexbox',
-        keywords: [
-          'flex',
-          'align-items',
-          'justify-content',
-          'flex-direction',
-          'flex-wrap',
-          'order',
-        ],
+        title: 'Позиционирование (position, z-index)',
+        route: 'position',
+        keywords: ['static', 'relative', 'absolute', 'fixed', 'sticky', 'z-index', 'контекст наложения'],
       },
       {
         id: '13',
-        title: 'Псевдоэлементы (before, after)',
+        title: 'Flexbox Layout',
+        route: 'flexbox',
+        keywords: ['flex', 'align-items', 'justify-content', 'flex-direction', 'flex-wrap', 'gap', 'order'],
+      },
+      {
+        id: '14',
+        title: 'Grid Layout (и subgrid)',
+        route: 'grid',
+        keywords: ['grid', 'template', 'repeat', 'minmax', 'auto-fit', 'subgrid', 'gap', 'сетка'],
+      },
+      {
+        id: '15',
+        title: 'Логические свойства и медиа-контейнеры',
+        route: 'logical-legacy',
+        keywords: ['logical-properties', 'margin-inline', 'padding-block', 'aspect-ratio', 'object-fit', 'float'],
+      },
+    ],
+  },
+  {
+    title: 'Раздел 5: Состояния и интерактив',
+    items: [
+      {
+        id: '16',
+        title: 'Псевдоклассы (:hover, :focus-visible, :nth-child)',
+        route: 'pseudo-classes',
+        keywords: ['hover', 'active', 'focus', 'focus-visible', 'nth-child', 'is', 'where', 'not'],
+      },
+      {
+        id: '17',
+        title: 'Псевдоэлементы (::before, ::after, ::marker)',
         route: 'pseudo-elements',
         keywords: ['before', 'after', 'placeholder', 'selection', 'marker', 'псевдоэлементы'],
       },
       {
-        id: '14',
-        title: 'Псевдоклассы (:hover, :focus, :nth-child)',
-        route: 'pseudo-classes',
-        keywords: ['hover', 'active', 'focus', 'nth-child', 'not', 'псевдоклассы'],
-      },
-      {
-        id: '15',
-        title: 'Grid Layout',
-        route: 'grid',
-        keywords: ['grid', 'template', 'repeat', 'minmax', 'gap', 'сетка', 'колонки'],
+        id: '18',
+        title: 'Взаимодействие (cursor, pointer-events, accent-color)',
+        route: 'interactivity',
+        keywords: ['cursor', 'pointer-events', 'user-select', 'scroll-behavior', 'accent-color'],
       },
     ],
   },
   {
-    title: 'Раздел 3: Тонкая настройка и динамика',
+    title: 'Раздел 6: Динамика, адаптив и архитектура',
     items: [
       {
-        id: '16',
-        title: 'Переполнение и видимость (overflow, opacity)',
-        route: 'overflow',
-        keywords: ['overflow', 'opacity', 'visibility', 'clip-path', 'переполнение', 'скрытие'],
-      },
-      {
-        id: '17',
-        title: 'Взаимодействие (cursor, pointer-events)',
-        route: 'interactivity',
-        keywords: ['cursor', 'pointer-events', 'user-select', 'взаимодействие'],
-      },
-      {
-        id: '18',
-        title: 'Переходы и трансформации',
-        route: 'transitions-transforms',
-        keywords: ['transition', 'transform', 'scale', 'rotate', 'translate', 'плавность'],
-      },
-      {
         id: '19',
-        title: 'Анимации (@keyframes, animation)',
-        route: 'animations',
-        keywords: ['keyframes', 'animation', 'infinite', 'кадры', 'анимация'],
+        title: 'Переходы и трансформации (transition, transform)',
+        route: 'transitions-transforms',
+        keywords: ['transition', 'transform', 'scale', 'rotate', 'translate', 'cubic-bezier'],
       },
       {
         id: '20',
-        title: 'Адаптивная верстка (@media)',
-        route: 'responsive',
-        keywords: ['media', 'viewport', 'breakpoint', 'адаптивность', 'медиа-запросы'],
+        title: 'Анимации (@keyframes, animation)',
+        route: 'animations',
+        keywords: ['keyframes', 'animation', 'infinite', 'prefers-reduced-motion', 'анимация'],
       },
       {
         id: '21',
-        title: 'Устаревшие и новые свойства',
-        route: 'logical-legacy',
-        keywords: ['float', 'clear', 'logical-properties', 'aspect-ratio'],
+        title: 'Адаптивная вёрстка (@media и @container)',
+        route: 'responsive',
+        keywords: ['media', 'container', 'viewport', 'breakpoint', 'адаптивность', 'медиа-запросы'],
       },
       {
         id: '22',
-        title: 'CSS-переменные (var)',
+        title: 'CSS-переменные (var, темизация, @property)',
         route: 'css-variables',
-        keywords: ['var', 'custom-properties', 'root', 'переменные'],
+        keywords: ['var', 'custom-properties', 'root', '@property', 'темы', 'переменные'],
       },
       {
         id: '23',
-        title: 'Математические функции',
+        title: 'Математические функции (calc, min, max, clamp)',
         route: 'math-functions',
-        keywords: ['calc', 'min', 'max', 'clamp', 'математика', 'расчеты'],
+        keywords: ['calc', 'min', 'max', 'clamp', 'математика', 'флюидная типографика'],
       },
     ],
   },
 ];
+
+export function findNavigationContext(routePath: string): NavigationContext | null {
+  const flatItems: { item: NavigationItem; sectionTitle: string }[] = [];
+
+  for (const section of NAVIGATION_CONFIG) {
+    for (const item of section.items) {
+      flatItems.push({ item, sectionTitle: section.title });
+    }
+  }
+
+  const index = flatItems.findIndex((entry) => entry.item.route === routePath);
+  if (index === -1) {
+    return null;
+  }
+
+  return {
+    sectionTitle: flatItems[index].sectionTitle,
+    current: flatItems[index].item,
+    prev: index > 0 ? flatItems[index - 1].item : null,
+    next: index < flatItems.length - 1 ? flatItems[index + 1].item : null,
+  };
+}

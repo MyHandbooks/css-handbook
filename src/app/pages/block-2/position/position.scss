@@ -39,14 +39,14 @@
   box-sizing: border-box;
 
   &.preceding-item {
-    border: 1px dashed rgba($color-success, 0.4);
-    background-color: rgba($color-success, 0.03);
+    border: 1px dashed color-mix(in srgb, #{$color-success} 40%, transparent);
+    background-color: color-mix(in srgb, #{$color-success} 3%, transparent);
     color: $color-success;
   }
 
   &.succeeding-item {
-    border: 1px dashed rgba($color-accent, 0.4);
-    background-color: rgba($color-accent, 0.03);
+    border: 1px dashed color-mix(in srgb, #{$color-accent} 40%, transparent);
+    background-color: color-mix(in srgb, #{$color-accent} 3%, transparent);
     color: $color-accent;
   }
 }

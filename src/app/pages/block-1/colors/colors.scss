@@ -48,8 +48,8 @@
   font-family: $font-code;
   font-weight: 700;
   font-size: 0.8rem;
-  background-color: rgba($color-gray-900, 0.85);
-  color: $color-white;
+  background-color: rgba(13, 17, 23, 0.85);
+  color: #ffffff;
   padding: 6px 12px;
   border-radius: $radius-sm;
   box-shadow: $shadow-sm;
@@ -61,8 +61,8 @@
 
   // Динамически инвертируем контрастность плашки в зависимости от цвета фона
   &.dark-text {
-    background-color: rgba($color-white, 0.9);
-    color: $color-gray-900;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #212529;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
 }

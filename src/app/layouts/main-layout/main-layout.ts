@@ -1,10 +1,10 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, ElementRef, ViewChild, signal, computed, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
 import { Header } from '../../components/header/header';
 import { Footer } from '../../components/footer/footer';
-import { NAVIGATION_CONFIG } from '../../configs/navigation';
-import { filter } from 'rxjs/operators';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NAVIGATION_CONFIG, findNavigationContext } from '../../configs/navigation';
+import { filter, map, startWith } from 'rxjs/operators';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-main-layout',
@@ -14,13 +14,24 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   styleUrl: './main-layout.scss',
 })
 export class MainLayout {
-  // Сигнал поискового запроса
-  protected readonly searchQuery = signal<string>('');
+  @ViewChild('contentArea') private contentArea?: ElementRef<HTMLElement>;
 
-  // Состояние видимости сайдбара на мобильных устройствах
+  private readonly router = inject(Router);
+
+  protected readonly searchQuery = signal<string>('');
   protected readonly isSidebarOpen = signal<boolean>(false);
 
-  // Вычисляемое реактивное меню на основе поискового запроса
+  private readonly currentPath = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(() => this.extractPath(this.router.url)),
+      startWith(this.extractPath(this.router.url)),
+    ),
+    { initialValue: this.extractPath(this.router.url) },
+  );
+
+  protected readonly navContext = computed(() => findNavigationContext(this.currentPath()));
+
   protected readonly filteredMenu = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
 
@@ -44,16 +55,14 @@ export class MainLayout {
   });
 
   constructor() {
-    const router = inject(Router);
-
-    // Автоматически закрываем сайдбар на мобильных устройствах при переходе на другую страницу
-    router.events
+    this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
       .subscribe(() => {
         this.isSidebarOpen.set(false);
+        this.contentArea?.nativeElement.scrollTo({ top: 0, behavior: 'smooth' });
       });
   }
 
@@ -68,5 +77,9 @@ export class MainLayout {
 
   protected closeSidebar(): void {
     this.isSidebarOpen.set(false);
+  }
+
+  private extractPath(url: string): string {
+    return url.split('?')[0].split('#')[0].replace(/^\//, '') || 'introduction';
   }
 }

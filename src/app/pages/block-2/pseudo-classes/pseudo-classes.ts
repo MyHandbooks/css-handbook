@@ -2,14 +2,14 @@ import { Component, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Playground } from '../../../components/playground/playground';
-import { PlaygroundSlider } from '../../../components/playground/components/playground-slider/playground-slider';
 import { PlaygroundToggle } from '../../../components/playground/components/playground-toggle/playground-toggle';
+import { CheatSheet, CheatSheetItem } from '../../../components/cheat-sheet/cheat-sheet';
 import { InfoBlock } from '../../../components/info-block/info-block';
 
 @Component({
   selector: 'app-pseudo-classes',
   standalone: true,
-  imports: [CommonModule, FormsModule, Playground, PlaygroundSlider, PlaygroundToggle, InfoBlock],
+  imports: [CommonModule, FormsModule, Playground, PlaygroundToggle, CheatSheet, InfoBlock],
   templateUrl: './pseudo-classes.html',
   styleUrl: './pseudo-classes.scss',
 })
@@ -22,6 +22,51 @@ export class PseudoClasses {
 
   // Предустановленные формулы для быстрого переключения
   protected readonly presetFormulas = ['even', 'odd', '3n', '2n+1', '4', '-n+3'];
+
+  protected readonly cheatSheetItems: CheatSheetItem[] = [
+    {
+      property: ':hover',
+      values: 'наведение курсора',
+      description: 'Срабатывает при наведении указателя мыши на элемент',
+      example: '.btn:hover {\n  opacity: 0.9;\n}',
+    },
+    {
+      property: ':active',
+      values: 'момент нажатия',
+      description: 'Активно во время удержания клика по кнопке или ссылке',
+      example: '.btn:active {\n  transform: scale(0.98);\n}',
+    },
+    {
+      property: ':focus-visible',
+      values: 'фокус с клавиатуры',
+      description: 'Показывает кольцо фокуса только при навигации с клавиатуры (Tab)',
+      example: 'button:focus-visible {\n  outline: 2px solid var(--primary);\n}',
+    },
+    {
+      property: ':nth-child()',
+      values: 'odd | even | an+b',
+      description: 'Выбирает элементы по их порядковому номеру среди соседей',
+      example: 'li:nth-child(2n+1) {\n  background: var(--surface-muted);\n}',
+    },
+    {
+      property: ':not()',
+      values: '<selector-list>',
+      description: 'Исключает элементы, подходящие под указанный селектор',
+      example: 'li:not(:last-child) {\n  margin-bottom: 8px;\n}',
+    },
+    {
+      property: ':is()',
+      values: '<selector-list>',
+      description: 'Группирует селекторы, берет максимальную специфичность из списка',
+      example: ':is(h1, h2, h3) {\n  line-height: 1.2;\n}',
+    },
+    {
+      property: ':where()',
+      values: '<selector-list>',
+      description: 'Аналог :is(), но всегда имеет нулевую специфичность (0, 0, 0)',
+      example: ':where(ul, ol) {\n  padding-left: 1.25rem;\n}',
+    },
+  ];
 
   // Вычисляемый реактивный список из 8 блоков для демонстрации :nth-child
   protected readonly gridItems = computed(() => {

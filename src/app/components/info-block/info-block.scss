@@ -1,11 +1,16 @@
 @use "../../../styles/variables" as *;
 
+:host {
+  display: block;
+  margin: 1.5rem 0 2rem;
+}
+
 .info-block {
   display: flex;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
   border-radius: $radius-md;
-  margin-bottom: 2rem;
+  border: 1px solid $color-gray-200;
   border-left: 4px solid transparent;
   box-sizing: border-box;
 
@@ -17,7 +22,8 @@
 
   &.note {
     background-color: $color-gray-50;
-    border-color: $color-gray-300;
+    border-color: $color-gray-200;
+    border-left-color: $color-gray-400;
     
     .info-block-aside {
       color: $color-gray-600;
@@ -26,7 +32,8 @@
 
   &.tip {
     background-color: $color-success-light;
-    border-color: $color-success;
+    border-color: $color-success-100;
+    border-left-color: $color-success;
     
     .info-block-aside, .info-block-title {
       color: $color-success;
@@ -35,7 +42,8 @@
 
   &.warning {
     background-color: $color-warning-light;
-    border-color: $color-warning;
+    border-color: $color-warning-100;
+    border-left-color: $color-warning;
     
     .info-block-aside, .info-block-title {
       color: $color-warning;
@@ -44,7 +52,8 @@
 
   &.error {
     background-color: $color-danger-light;
-    border-color: $color-danger;
+    border-color: $color-danger-100;
+    border-left-color: $color-danger;
     
     .info-block-aside, .info-block-title {
       color: $color-danger;

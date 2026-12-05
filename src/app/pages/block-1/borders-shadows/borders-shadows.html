@@ -1,13 +1,28 @@
 <div class="topic-container">
 
   <header class="topic-header">
-    <h1>9. Рамки, контуры и тени</h1>
-    <p class="lead">Границы и тени создают визуальную глубину интерфейса, помогают группировать элементы и расставлять акценты. Поиграйте с настройками интерактивного стенда, чтобы увидеть разницу между физической рамкой и внешним контуром!</p>
+    <h1>11. Рамки, контуры и тени</h1>
+    <p class="lead">Границы и тени создают визуальную глубину интерфейса, помогают группировать элементы и расставлять акценты. Поиграйте с настройками интерактивного стенда, чтобы увидеть разницу между физической рамкой и внешним контуром.</p>
   </header>
+
+  <section class="topic-section">
+    <app-cheat-sheet
+      title="Шпаргалка по рамкам, контурам и теням"
+      [items]="cheatSheetItems"
+    ></app-cheat-sheet>
+  </section>
 
   <!-- Интерактивная песочница -->
   <section class="topic-section">
-    <app-playground [code]="code()" theme="primary">
+    <app-playground
+      [code]="code()"
+      theme="primary"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="resetPlayground()"
+    >
       
       <!-- Пульт управления в левой колонке -->
       <div controls>
@@ -105,6 +120,14 @@
           [(value)]="shadowSpread"
         ></app-playground-slider>
 
+        <app-playground-slider
+          label="Непрозрачность тени"
+          [min]="0"
+          [max]="100"
+          unit="%"
+          [(value)]="shadowOpacity"
+        ></app-playground-slider>
+
         <div class="control-item">
           <div class="control-row">
             <span class="control-label">Цвет тени:</span>
@@ -112,27 +135,11 @@
           </div>
         </div>
 
-        <div class="control-item">
-          <div class="control-row">
-            <span class="control-label">Положение тени:</span>
-            <div class="toggle-buttons">
-              <button 
-                class="toggle-btn" 
-                [class.active]="!shadowInset()" 
-                (click)="shadowInset.set(false)"
-              >
-                Снаружи
-              </button>
-              <button 
-                class="toggle-btn" 
-                [class.active]="shadowInset()" 
-                (click)="shadowInset.set(true)"
-              >
-                Внутри (inset)
-              </button>
-            </div>
-          </div>
-        </div>
+        <app-playground-toggle
+          label="Положение тени"
+          [options]="shadowPositionOptions"
+          [(value)]="shadowPosition"
+        ></app-playground-toggle>
 
       </div>
 

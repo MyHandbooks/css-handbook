@@ -31,22 +31,23 @@ strong, b {
   color: $color-gray-900;
 }
 
-// Инлайновый код в тексте
-code {
+// Инлайновый код в тексте (исключаем code внутри pre)
+code:not(pre code) {
   font-family: $font-code;
-  font-size: 0.9em;
+  font-size: 0.88em;
   background-color: $color-gray-100;
   color: $color-danger;
-  padding: 2px 6px;
+  border: 1px solid $color-gray-200;
+  padding: 1px 6px;
   border-radius: $radius-sm;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 // Многострочные блоки кода (pre)
 pre {
   font-family: $font-code;
-  background-color: $color-gray-900;
-  color: $color-gray-100;
+  background-color: var(--code-surface);
+  color: var(--code-surface-text);
   padding: 1.25rem;
   border-radius: $radius-md;
   overflow-x: auto;
@@ -56,6 +57,7 @@ pre {
   code {
     background-color: transparent;
     color: inherit;
+    border: none;
     padding: 0;
     border-radius: 0;
     font-size: 14px;

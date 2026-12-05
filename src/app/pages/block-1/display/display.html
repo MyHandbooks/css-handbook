@@ -1,17 +1,26 @@
 <div class="topic-container">
 
   <header class="topic-header">
-    <h1>3. Display и Поток документа</h1>
-    <p class="lead">Свойство <code>display</code> определяет тип рендеринга элемента в нормальном потоке документа (Normal Flow) [1] и характер его взаимодействия со смежными блоками.</p>
+    <h1>5. Поток и display (block, inline, flow-root)</h1>
+    <p class="lead">Свойство <code>display</code> определяет тип рендеринга элемента в нормальном потоке документа (Normal Flow) и характер его взаимодействия со смежными блоками.</p>
   </header>
+
+  <app-cheat-sheet [items]="cheatSheetItems" />
 
   <!-- Интерактивная песочница нового поколения -->
   <section class="topic-section">
     <h2>Интерактивная песочница</h2>
     <p>Переключай режимы отображения для <strong>Второго элемента (Target)</strong> и наблюдай, как ведут себя соседние блоки в потоке.</p>
 
-    <!-- Убрали [viewportWidth]="450" и [viewportHeight]="250". Окно теперь просторное по умолчанию! -->
-    <app-playground [code]="generatedCss()" theme="accent">
+    <app-playground
+      [code]="generatedCss()"
+      theme="accent"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="resetPlayground()"
+    >
       
       <!-- СЛОТ КОНТРОЛЛЕРОВ -->
       <div controls>
@@ -92,6 +101,10 @@
         <li><code>display: none</code> — элемент полностью вырезается из дерева рендеринга. Браузер не выделяет под него место, соседние элементы сдвигаются (схлопывание потока).</li>
         <li><code>visibility: hidden</code> — элемент становится полностью невидимым (как прозрачный), но его геометрические размеры и место в потоке остаются нетронутыми. Элементы вокруг не сдвигаются.</li>
       </ul>
+    </app-info-block>
+
+    <app-info-block type="note" title="Современный BFC: display: flow-root">
+      <p>Чтобы контейнер изолировал внутренние <code>float</code>-элементы или предотвращал схлопывание внешних отступов (margin collapsing) с дочерними блоками, раньше использовали <code>overflow: hidden</code> или clearfix-хаки. Сегодня для этого есть чистое решение — <code>display: flow-root</code>: оно создаёт новый блочный контекст форматирования (BFC) без риска случайно обрезать тени или выпадающие меню.</p>
     </app-info-block>
   </section>
 

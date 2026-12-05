@@ -13,6 +13,8 @@ describe('Playground', () => {
 
     fixture = TestBed.createComponent(Playground);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('code', '.box { display: flex; }');
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

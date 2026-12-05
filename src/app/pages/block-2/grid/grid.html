@@ -1,13 +1,23 @@
 <div class="topic-container">
 
   <header class="topic-header">
-    <h1>15. Grid Layout</h1>
+    <h1>14. Grid Layout (и subgrid)</h1>
     <p class="lead">CSS Grid Layout — это мощная двухмерная система сеток, которая позволяет одновременно управлять как колонками (вертикально), так и строками (горизонтально), формируя любые сложные интерфейсы сайтов.</p>
   </header>
 
+  <app-cheat-sheet [items]="cheatSheetItems" />
+
   <!-- Интерактивная песочница -->
   <section class="topic-section">
-    <app-playground [code]="code()" theme="primary">
+    <app-playground
+      [code]="code()"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="reset()"
+      theme="primary"
+    >
       
       <!-- Пульт управления сеткой -->
       <div controls>
@@ -75,7 +85,7 @@
   <!-- Теоретический блок -->
   <section class="topic-section theory-section">
     <h2>Основные концепции CSS Grid</h2>
-    <p>В отличие от Flexbox, который предназначен для одномерных раскладок (выстраивание блоков либо в одну строку, либо в одну колонку), CSS Grid создавался как **полноценный двухмерный инструмент**. Он позволяет разделять страницу на пересекающиеся столбцы и строки, привязывая контент к получившимся ячейкам.</p>
+    <p>В отличие от Flexbox, который предназначен для одномерных раскладок (выстраивание блоков либо в одну строку, либо в одну колонку), CSS Grid создавался как <strong>полноценный двухмерный инструмент</strong>. Он позволяет разделять страницу на пересекающиеся столбцы и строки, привязывая контент к получившимся ячейкам.</p>
 
     <div class="comparison-grid">
       <div class="comparison-card">
@@ -130,6 +140,13 @@
         <p>Выравнивает содержимое всех ячеек по вертикали (вдоль оси столбцов): <code>stretch</code> (растянуть во всю высоту), <code>start</code> (прижать к верху), <code>end</code> (прижать к низу) или <code>center</code> (выровнять по центру).</p>
       </div>
     </div>
+
+    <h2>Вложенные сетки (subgrid)</h2>
+    <p>Когда карточка внутри сетки сама является grid-контейнером (например, заголовок, описание и кнопка), её внутренние строки не выравниваются с соседними карточками. Значение <code>subgrid</code> позволяет дочерней сетке унаследовать треки родителя.</p>
+
+    <app-info-block type="tip" title="Как работает subgrid">
+      <p>Укажите дочернему элементу <code>grid-row: span 3</code>, <code>display: grid</code> и <code>grid-template-rows: subgrid</code> — его заголовки и кнопки будут идеально выровнены по горизонтали во всех карточках ряда, даже если длина текста разная.</p>
+    </app-info-block>
   </section>
 
 </div>

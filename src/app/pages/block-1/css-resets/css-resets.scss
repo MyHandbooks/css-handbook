@@ -99,7 +99,7 @@
     left: 0;
     right: 0;
     bottom: 1.05rem; // Высота выравнивания текста по базовой линии
-    border-bottom: 1px dotted rgba($color-danger, 0.45);
+    border-bottom: 1px dotted color-mix(in srgb, #{$color-danger} 45%, transparent);
     pointer-events: none;
   }
 }

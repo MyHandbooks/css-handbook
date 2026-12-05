@@ -2,10 +2,11 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { Playground } from '../../../components/playground/playground';
+import { Playground, PlaygroundPreset } from '../../../components/playground/playground';
 import { PlaygroundSlider } from '../../../components/playground/components/playground-slider/playground-slider';
 import { PlaygroundToggle } from '../../../components/playground/components/playground-toggle/playground-toggle';
 import { ColorSelector } from '../../../components/color-selector/color-selector';
+import { CheatSheet, CheatSheetItem } from '../../../components/cheat-sheet/cheat-sheet';
 import { InfoBlock } from '../../../components/info-block/info-block';
 
 @Component({
@@ -18,6 +19,7 @@ import { InfoBlock } from '../../../components/info-block/info-block';
     PlaygroundSlider,
     PlaygroundToggle,
     ColorSelector,
+    CheatSheet,
     InfoBlock,
   ],
   templateUrl: './pseudo-elements.html',
@@ -30,7 +32,7 @@ export class PseudoElements {
   protected readonly pseudoType = signal<'before' | 'after'>('before');
 
   // Параметры генерируемого контента
-  protected readonly contentType = signal<'quotes' | 'emoji' | 'custom'>('quotes');
+  protected readonly contentType = signal<'quotes' | 'star' | 'custom'>('quotes');
   protected readonly customSymbol = signal<string>('★');
   protected readonly quoteColor = signal<string>('#7048e8');
   protected readonly quoteSize = signal<number>(5);
@@ -64,12 +66,123 @@ export class PseudoElements {
     switch (this.contentType()) {
       case 'quotes':
         return '"“"';
-      case 'emoji':
-        return '"✨"';
+      case 'star':
+        return '"✦"';
       default:
         return `"${this.customSymbol()}"`;
     }
   });
+
+  protected readonly presets: PlaygroundPreset[] = [
+    { id: 'quote-before', label: 'Кавычка (::before)' },
+    { id: 'quote-after', label: 'Декор (::after)' },
+    { id: 'accent-quote', label: 'Акцент + буквица' },
+  ];
+
+  protected readonly activePresetId = computed<string | null>(() => {
+    const type = this.pseudoType();
+    const content = this.contentType();
+    const color = this.quoteColor();
+    const first = this.enableFirstLetter();
+    const sel = this.enableSelection();
+
+    if (type === 'before' && content === 'quotes' && color === '#7048e8' && !first && !sel) {
+      return 'quote-before';
+    }
+    if (type === 'after' && content === 'star' && color === '#1c7ed6' && !first && !sel) {
+      return 'quote-after';
+    }
+    if (type === 'before' && content === 'quotes' && color === '#e67e22' && first && sel) {
+      return 'accent-quote';
+    }
+    return null;
+  });
+
+  protected readonly cheatSheetItems: CheatSheetItem[] = [
+    {
+      property: '::before',
+      values: 'виртуальный потомок в начале',
+      description: 'Вставляет генерируемый элемент перед основным содержимым блока',
+      example: '.badge::before {\n  content: "";\n}',
+    },
+    {
+      property: '::after',
+      values: 'виртуальный потомок в конце',
+      description: 'Вставляет генерируемый элемент после основного содержимого блока',
+      example: '.link::after {\n  content: " ->";\n}',
+    },
+    {
+      property: 'content',
+      values: '"..." | "" | attr(...) | none',
+      description: 'Обязательное свойство для рендера ::before и ::after',
+      example: 'content: "";',
+    },
+    {
+      property: '::placeholder',
+      values: 'стиль подсказки input',
+      description: 'Стилизует текст-заполнитель внутри <input> и <textarea>',
+      example: 'input::placeholder {\n  color: var(--text-muted);\n}',
+    },
+    {
+      property: '::selection',
+      values: 'выделение текста',
+      description: 'Задает фон и цвет текста при выделении курсором',
+      example: '::selection {\n  background: #d0ebff;\n}',
+    },
+    {
+      property: '::marker',
+      values: 'маркер списка',
+      description: 'Стилизует точку или номер у элементов списка <li>',
+      example: 'li::marker {\n  color: var(--primary);\n}',
+    },
+  ];
+
+  protected applyPreset(presetId: string): void {
+    switch (presetId) {
+      case 'quote-before':
+        this.reset();
+        break;
+      case 'quote-after':
+        this.pseudoType.set('after');
+        this.contentType.set('star');
+        this.quoteColor.set('#1c7ed6');
+        this.quoteSize.set(4);
+        this.quoteOpacity.set(0.45);
+        this.topOffset.set(10);
+        this.leftOffset.set(15);
+        this.enableFirstLetter.set(false);
+        this.enableSelection.set(false);
+        this.enablePlaceholder.set(false);
+        break;
+      case 'accent-quote':
+        this.pseudoType.set('before');
+        this.contentType.set('quotes');
+        this.quoteColor.set('#e67e22');
+        this.quoteSize.set(5);
+        this.quoteOpacity.set(0.35);
+        this.topOffset.set(-10);
+        this.leftOffset.set(10);
+        this.enableFirstLetter.set(true);
+        this.firstLetterColor.set('#e67e22');
+        this.enableSelection.set(true);
+        this.enablePlaceholder.set(false);
+        break;
+    }
+  }
+
+  protected reset(): void {
+    this.pseudoType.set('before');
+    this.contentType.set('quotes');
+    this.customSymbol.set('★');
+    this.quoteColor.set('#7048e8');
+    this.quoteSize.set(5);
+    this.quoteOpacity.set(0.25);
+    this.topOffset.set(-10);
+    this.leftOffset.set(10);
+    this.enableFirstLetter.set(false);
+    this.enableSelection.set(false);
+    this.enablePlaceholder.set(false);
+  }
 
   // Генерация динамического CSS-кода для отображения в песочнице
   protected readonly code = computed(() => {
@@ -196,7 +309,7 @@ export class PseudoElements {
       position: 'relative',
       padding:
         this.pseudoType() === 'before' ? '1.5rem 2rem 1.5rem 3.5rem' : '1.5rem 3.5rem 1.5rem 2rem',
-      'background-color': '#f8f9fa',
+      'background-color': 'var(--gray-50)',
       'border-left': `5px solid ${this.quoteColor()}`,
       'border-radius': '4px',
       width: '100%',

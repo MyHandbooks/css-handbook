@@ -36,7 +36,7 @@
   font-size: 0.65rem;
   font-weight: 700;
   color: $color-accent-dark;
-  background-color: rgba($color-white, 0.95);
+  background-color: color-mix(in srgb, #{$color-white} 95%, transparent);
   padding: 1px 6px;
   border-radius: $radius-sm;
   position: absolute;
@@ -72,7 +72,7 @@
 
 // Табличка с вычисленным пиксельным результатом
 .metrics-overlay {
-  background-color: rgba($color-gray-900, 0.95);
+  background-color: var(--metrics-bg);
   border-radius: $radius-sm;
   padding: 0.4rem 0.6rem;
   display: flex;
@@ -83,6 +83,7 @@
 .metric-line {
   font-family: $font-code;
   font-size: 0.725rem;
+  color: var(--metrics-text);
   color: $color-gray-300;
   display: flex;
   justify-content: space-between;
@@ -91,7 +92,7 @@
   white-space: nowrap;
 
   strong {
-    color: $color-white;
+    color: var(--metrics-strong);
     font-weight: 700;
   }
 

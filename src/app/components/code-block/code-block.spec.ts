@@ -13,6 +13,8 @@ describe('CodeBlock', () => {
 
     fixture = TestBed.createComponent(CodeBlock);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('code', '.box { color: red; }');
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

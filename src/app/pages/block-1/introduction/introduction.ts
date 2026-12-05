@@ -3,18 +3,60 @@ import { NgStyle } from '@angular/common';
 import { ColorSelector } from '../../../components/color-selector/color-selector';
 import { CodeBlock } from '../../../components/code-block/code-block';
 import { InfoBlock } from '../../../components/info-block/info-block';
-import { Playground } from '../../../components/playground/playground';
+import { CheatSheet, CheatSheetItem } from '../../../components/cheat-sheet/cheat-sheet';
+import { Playground, PlaygroundPreset } from '../../../components/playground/playground';
 import { PlaygroundSlider } from '../../../components/playground/components/playground-slider/playground-slider';
 import { CSS_PROPERTIES_CONFIG } from '../../../configs/css-properties';
 
 @Component({
   selector: 'app-introduction',
   standalone: true,
-  imports: [NgStyle, ColorSelector, CodeBlock, InfoBlock, Playground, PlaygroundSlider],
+  imports: [NgStyle, ColorSelector, CodeBlock, InfoBlock, CheatSheet, Playground, PlaygroundSlider],
   templateUrl: './introduction.html',
   styleUrl: './introduction.scss',
 })
 export class Introduction {
+  protected readonly cheatSheetItems: CheatSheetItem[] = [
+    {
+      property: 'selector { prop: val; }',
+      values: 'правило CSS',
+      description: 'Базовая анатомия правила: селектор выбирает элементы, блок деклараций задаёт свойства и значения.',
+      example: `.box {\n  background-color: #1c7ed6;\n  padding: 1.5rem;\n}`,
+    },
+    {
+      property: 'Порядок каскада',
+      values: 'origin -> @layer -> specificity -> order',
+      description: 'При конфликте стилей браузер сравнивает происхождение, слои @layer, специфичность и порядок в файле.',
+      example: `/* Побеждает правило ниже при равной специфичности */\n.btn { color: gray; }\n.btn { color: #1c7ed6; }`,
+    },
+    {
+      property: 'Специфичность',
+      values: '(id, class/attr/pseudo, tag)',
+      description: 'Вес селектора определяет приоритет: #id (1,0,0) сильнее .class (0,1,0), а .class сильнее tag (0,0,1).',
+      example: `#hero .title { color: #1c7ed6; } /* (1, 1, 0) */`,
+    },
+    {
+      property: '!important',
+      values: 'крайняя мера',
+      description: 'Перебивает обычный каскад независимо от специфичности. Использовать только для утилит или сторонних стилей.',
+      example: `.sr-only {\n  position: absolute !important;\n}`,
+    },
+    {
+      property: '@layer',
+      values: 'слои каскада',
+      description: 'Управляет приоритетом целых групп стилей до расчёта специфичности: более поздний слой всегда сильнее раннего.',
+      example: `@layer reset, base, components, utilities;\n\n@layer base {\n  button { padding: 0.5rem 1rem; }\n}`,
+    },
+  ];
+
+  protected readonly presets: PlaygroundPreset[] = [
+    { id: 'default', label: 'Базовый блок', description: 'Стандартные скругление и отступы' },
+    { id: 'pill-card', label: 'Карточка-пилюля', description: 'Крупный отступ и скругление 50%' },
+    { id: 'compact-tag', label: 'Компактный тег', description: 'Малый отступ и лёгкое скругление' },
+  ];
+
+  protected readonly activePresetId = signal<string | null>('default');
+
   protected readonly linkingMethod = signal<'inline' | 'internal' | 'external'>('external');
 
   protected readonly selectedColor = signal<string>('#1c7ed6');
@@ -103,6 +145,19 @@ export class Introduction {
 }`,
   );
 
+  protected readonly layerSnippet = signal(
+    `/* Порядок слоёв задаётся один раз в начале файла */
+@layer reset, base, components, utilities;
+
+@layer base {
+  .card .title { color: #495057; } /* специфичность (0, 2, 0) */
+}
+
+@layer utilities {
+  .text-accent { color: #1c7ed6; } /* побеждает, так как слой utilities выше */
+}`,
+  );
+
   protected readonly generatedCss = computed(() => {
     return `.box {
   background-color: ${this.selectedColor()};
@@ -110,6 +165,33 @@ export class Introduction {
   padding: ${this.padding()};
 }`;
   });
+
+  protected applyPreset(presetId: string): void {
+    this.activePresetId.set(presetId);
+    if (presetId === 'default') {
+      this.selectedColor.set('#1c7ed6');
+      this.radiusValue.set(8);
+      this.radiusUnit.set('px');
+      this.paddingValue.set(1.5);
+      this.paddingUnit.set('rem');
+    } else if (presetId === 'pill-card') {
+      this.selectedColor.set('#0ca678');
+      this.radiusValue.set(50);
+      this.radiusUnit.set('%');
+      this.paddingValue.set(2);
+      this.paddingUnit.set('rem');
+    } else if (presetId === 'compact-tag') {
+      this.selectedColor.set('#ae3ec9');
+      this.radiusValue.set(4);
+      this.radiusUnit.set('px');
+      this.paddingValue.set(0.5);
+      this.paddingUnit.set('rem');
+    }
+  }
+
+  protected resetPlayground(): void {
+    this.applyPreset('default');
+  }
 
   private toPx(value: number, unit: string): number {
     if (unit === 'rem' || unit === 'em') {

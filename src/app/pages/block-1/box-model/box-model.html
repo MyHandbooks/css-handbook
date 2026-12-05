@@ -1,16 +1,26 @@
 <div class="topic-container">
 
   <header class="topic-header">
-    <h1>4. Блочная модель (Box Model)</h1>
+    <h1>6. Блочная модель (box-sizing, margin, padding)</h1>
     <p class="lead">Каждый элемент в CSS представляется в виде прямоугольного бокса, состоящего из четырех слоев: контента, внутренних отступов (padding), рамки (border) и внешних полей (margin).</p>
   </header>
+
+  <app-cheat-sheet [items]="cheatSheetItems" />
 
   <!-- Интерактивная песочница нового поколения -->
   <section class="topic-section">
     <h2>Интерактивная песочница</h2>
     <p>Настраивай значения слоев и переключай свойство <code>box-sizing</code>. На схеме ниже ты увидишь, как меняются реальные физические габариты элемента.</p>
 
-    <app-playground [code]="generatedCss()" theme="primary">
+    <app-playground
+      [code]="generatedCss()"
+      theme="primary"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="resetPlayground()"
+    >
       
       <!-- СЛОТ КОНТРОЛЛЕРОВ -->
       <div controls>

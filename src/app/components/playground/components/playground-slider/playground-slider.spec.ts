@@ -13,6 +13,9 @@ describe('PlaygroundSlider', () => {
 
     fixture = TestBed.createComponent(PlaygroundSlider);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('label', 'Ширина');
+    fixture.componentRef.setInput('value', 100);
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

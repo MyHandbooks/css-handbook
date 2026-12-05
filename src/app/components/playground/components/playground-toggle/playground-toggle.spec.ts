@@ -13,6 +13,10 @@ describe('PlaygroundToggle', () => {
 
     fixture = TestBed.createComponent(PlaygroundToggle);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('label', 'Выравнивание');
+    fixture.componentRef.setInput('options', ['start', 'center']);
+    fixture.componentRef.setInput('value', 'start');
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

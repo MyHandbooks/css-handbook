@@ -4,13 +4,23 @@
   <div [innerHTML]="safeStyles()"></div>
 
   <header class="topic-header">
-    <h1>13. Псевдоэлементы (::before, ::after и др.)</h1>
+    <h1>17. Псевдоэлементы (::before, ::after, ::marker)</h1>
     <p class="lead">Псевдоэлементы позволяют генерировать виртуальное содержимое или стилизовать специфические части элементов (первую букву, выделенный текст, плейсхолдеры) прямо из CSS без изменения HTML-кода.</p>
   </header>
 
+  <app-cheat-sheet [items]="cheatSheetItems" />
+
   <!-- Интерактивная песочница -->
   <section class="topic-section">
-    <app-playground [code]="code()" theme="primary">
+    <app-playground
+      [code]="code()"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="reset()"
+      theme="primary"
+    >
       
       <!-- Пульт управления параметрами -->
       <div controls>
@@ -26,7 +36,7 @@
 
         <app-playground-toggle
           label="Тип контента (content)"
-          [options]="['quotes', 'emoji', 'custom']"
+          [options]="['quotes', 'star', 'custom']"
           [(value)]="contentType"
         ></app-playground-toggle>
 
@@ -138,7 +148,7 @@
           </div>
           
           <div class="control-item disabled-info">
-            <span class="control-subtext">💡 Выделите текст мышкой в превью справа, чтобы увидеть эффект!</span>
+            <span class="control-subtext">Выделите текст мышкой в превью справа, чтобы увидеть эффект!</span>
           </div>
         }
 
@@ -170,7 +180,7 @@
           <span [ngStyle]="pseudoStyles()">
             @switch (contentType()) {
               @case ('quotes') { “ }
-              @case ('emoji') { ✨ }
+              @case ('star') { ✦ }
               @default { {{ customSymbol() }} }
             }
           </span>
@@ -225,7 +235,16 @@
         <p><strong>Типографические эффекты.</strong> Псевдоэлемент <code>::first-letter</code> стилизует самый первый символ текстового абзаца (идеально для газетных буквиц), а <code>::first-line</code> накладывает стили исключительно на самую первую строку текста в блоке независимо от ширины экрана.</p>
       </div>
 
+      <div class="position-mode-card">
+        <h3>::marker</h3>
+        <p><strong>Маркеры списков.</strong> Позволяет менять цвет, размер и сам символ у пунктов <code>&lt;li&gt;</code> без сброса <code>list-style</code> и костылей с <code>::before</code>.</p>
+      </div>
+
     </div>
+
+    <app-info-block type="tip" title="Обязательное свойство content">
+      <p>Псевдоэлементы <code>::before</code> и <code>::after</code> не появятся на странице, если им не задано свойство <code>content</code>. Для чисто декоративных фигур (иконок, линий, оверлеев) указывайте пустую строку: <code>content: ""</code>.</p>
+    </app-info-block>
   </section>
 
 </div>

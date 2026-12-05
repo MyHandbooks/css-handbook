@@ -2,6 +2,7 @@ import { Component, signal, computed } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { CodeBlock } from '../../../components/code-block/code-block';
 import { InfoBlock } from '../../../components/info-block/info-block';
+import { CheatSheet, CheatSheetItem } from '../../../components/cheat-sheet/cheat-sheet';
 
 interface SelectorTheory {
   title: string;
@@ -13,11 +14,69 @@ interface SelectorTheory {
 @Component({
   selector: 'app-selectors',
   standalone: true,
-  imports: [NgClass, CodeBlock, InfoBlock],
+  imports: [NgClass, CodeBlock, InfoBlock, CheatSheet],
   templateUrl: './selectors.html',
   styleUrl: './selectors.scss',
 })
 export class Selectors {
+  protected readonly cheatSheetItems: CheatSheetItem[] = [
+    {
+      property: '*',
+      values: 'универсальный (0,0,0)',
+      description: 'Выбирает все элементы документа. Чаще всего применяется для глобального box-sizing.',
+      example: `*, *::before, *::after {\n  box-sizing: border-box;\n}`,
+    },
+    {
+      property: '.class',
+      values: 'класс (0,1,0)',
+      description: 'Основной способ стилизации компонентов: предсказуемая специфичность и переиспользуемость.',
+      example: `.card-title {\n  font-weight: 600;\n}`,
+    },
+    {
+      property: '#id',
+      values: 'идентификатор (1,0,0)',
+      description: 'Максимальный вес среди обычных селекторов. Для стилей лучше избегать, оставляя ID для якорей и JS.',
+      example: `#special-paragraph {\n  border-left: 4px solid #e67e22;\n}`,
+    },
+    {
+      property: '[attr]',
+      values: 'атрибут (0,1,0)',
+      description: 'Выбирает элементы по наличию или значению HTML-атрибута (например, [disabled] или [data-type]).',
+      example: `[data-type="accent"] {\n  border-color: #1c7ed6;\n}`,
+    },
+    {
+      property: 'A B / > / + / ~',
+      values: 'комбинаторы',
+      description: 'Описывают связи: любой потомок (пробел), прямой потомок (>), следующий сосед (+) и все последующие (~).',
+      example: `.card > h3 + p {\n  margin-top: 0.5rem;\n}`,
+    },
+    {
+      property: '& (Nesting)',
+      values: 'нативная вложенность',
+      description: 'Ссылка на родительский селектор внутри вложенных правил CSS без препроцессоров.',
+      example: `.btn {\n  color: #1c7ed6;\n  &:hover { opacity: 0.85; }\n}`,
+    },
+    {
+      property: ':has()',
+      values: 'родительский селектор',
+      description: 'Выбирает элемент, если внутри него или после него есть элементы, подходящие под переданный селектор.',
+      example: `.card:has(img) {\n  grid-template-columns: 120px 1fr;\n}`,
+    },
+  ];
+
+  protected readonly hasSnippet = signal(
+    `/* Стилизуем карточку, только если внутри неё есть изображение */
+.card:has(img) {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem;
+}
+
+/* Подсветка label, если связанный input невалиден */
+.field:has(input:invalid) label {
+  color: #e03131;
+}`,
+  );
   // Активный тип селектора
   protected readonly activeType = signal<
     'universal' | 'type' | 'class' | 'id' | 'attribute' | 'grouping'

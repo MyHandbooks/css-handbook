@@ -5,11 +5,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  background-color: $color-gray-900;
-  color: $color-white;
+  background-color: var(--code-surface);
+  color: var(--code-surface-text);
   padding: 1.5rem;
   border-radius: $radius-md;
+  border: 1px solid $color-gray-200;
   font-family: $font-code;
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
@@ -21,23 +23,26 @@
     font-weight: 700;
 
     &.selector {
-      background-color: rgba($color-success, 0.2);
-      color: $color-success-100;
+      background-color: $color-success-light;
+      color: $color-success-dark;
+      border: 1px solid $color-success-100;
     }
 
     &.property {
-      background-color: rgba($color-primary, 0.2);
-      color: $color-primary-100;
+      background-color: $color-primary-light;
+      color: $color-primary-dark;
+      border: 1px solid $color-primary-100;
     }
 
     &.value {
-      background-color: rgba($color-warning, 0.2);
-      color: $color-warning-100;
+      background-color: $color-warning-light;
+      color: $color-warning-deep;
+      border: 1px solid $color-warning-100;
     }
   }
 
   .anatomy-brace {
-    color: $color-gray-600;
+    color: $color-gray-500;
   }
 }
 
@@ -46,6 +51,7 @@
   padding: 1.25rem;
   border-radius: $radius-md;
   border: 1px solid $color-gray-200;
+  margin-bottom: 1.5rem;
 
   p {
     margin-bottom: 0.75rem;
@@ -96,7 +102,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: $color-white;
+  color: #ffffff;
   font-family: $font-main;
   font-weight: 700;
   font-size: 1.25rem;

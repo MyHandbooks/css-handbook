@@ -66,14 +66,14 @@
   }
 
   &.box-first {
-    background-color: $color-primary;
-    color: $color-white;
+    background-color: #2563eb;
+    color: #ffffff;
   }
 
   &.box-target {
-    background-color: $color-accent;
-    color: $color-white;
-    border: 2px solid $color-accent-hover;
+    background-color: #6d28d9;
+    color: #ffffff;
+    border: 2px solid #5b21b6;
     
     // Плавное сжатие строчного контента
     padding: 0 1rem;
@@ -88,7 +88,7 @@
   }
 
   &.box-third {
-    background-color: $color-success;
-    color: $color-white;
+    background-color: #15803d;
+    color: #ffffff;
   }
 }

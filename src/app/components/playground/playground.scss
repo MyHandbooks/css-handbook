@@ -1,6 +1,77 @@
 @use "../../../styles/variables" as *;
 @use "../../../styles/shared" as *;
 
+.playground-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--header-surface);
+  border: 1px solid var(--header-border);
+  border-radius: $radius-md;
+}
+
+.presets-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.toolbar-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: $color-gray-600;
+  margin-right: 0.25rem;
+}
+
+.preset-btn {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $color-gray-700;
+  background-color: $color-surface;
+  border: 1px solid $color-gray-200;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+  &:hover:not(.active) {
+    background-color: $color-gray-100;
+    border-color: $color-gray-300;
+    color: $color-gray-900;
+  }
+
+  &.active {
+    background-color: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #ffffff;
+  }
+}
+
+.reset-btn {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $color-gray-600;
+  background-color: transparent;
+  border: 1px solid $color-gray-300;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $color-danger;
+    border-color: $color-danger;
+    background-color: $color-danger-light;
+  }
+}
+
 .sandbox-grid {
   display: grid;
   grid-template-columns: 400px 1fr;
@@ -115,8 +186,9 @@
   justify-content: center;
   align-items: center;
   background-color: $color-gray-50;
-  border: 1px dashed $color-gray-300;
+  border: 1px solid $color-gray-200;
   border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   min-height: 450px;
   padding: 1.5rem;
   box-sizing: border-box;

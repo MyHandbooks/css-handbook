@@ -1,5 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { NgClass, NgStyle } from '@angular/common';
+
+export type PreviewSurface = 'auto' | 'light' | 'dark' | 'checker';
 
 @Component({
   selector: 'app-browser-mockup',
@@ -9,13 +11,29 @@ import { NgClass, NgStyle } from '@angular/common';
   styleUrl: './browser-mockup.scss',
 })
 export class BrowserMockup {
-  // Текст в адресной строке симулятора
   address = input<string>('localhost:4200');
-
-  // Ширина и высота для внешнего контроля габаритов окна
   width = input<string>('100%');
   height = input<string>('auto');
-
-  // Тема оформления для интеграции с цветовыми схемами разделов
   theme = input<'primary' | 'accent' | 'success' | 'warning' | 'teal' | 'neutral'>('neutral');
+
+  protected readonly surface = signal<PreviewSurface>('auto');
+
+  protected cycleSurface(): void {
+    const order: PreviewSurface[] = ['auto', 'light', 'dark', 'checker'];
+    const idx = order.indexOf(this.surface());
+    this.surface.set(order[(idx + 1) % order.length]);
+  }
+
+  protected surfaceLabel(): string {
+    switch (this.surface()) {
+      case 'light':
+        return 'Светлый фон';
+      case 'dark':
+        return 'Тёмный фон';
+      case 'checker':
+        return 'Сетка';
+      default:
+        return 'Фон: авто';
+    }
+  }
 }

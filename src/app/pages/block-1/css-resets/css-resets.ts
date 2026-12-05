@@ -1,18 +1,60 @@
 import { Component, signal, computed } from '@angular/core';
-import { NgStyle, NgClass } from '@angular/common';
-import { Playground } from '../../../components/playground/playground';
+import { NgStyle } from '@angular/common';
+import { Playground, PlaygroundPreset } from '../../../components/playground/playground';
 import { PlaygroundToggle } from '../../../components/playground/components/playground-toggle/playground-toggle';
 import { InfoBlock } from '../../../components/info-block/info-block';
 import { CodeBlock } from '../../../components/code-block/code-block';
+import { CheatSheet, CheatSheetItem } from '../../../components/cheat-sheet/cheat-sheet';
 
 @Component({
   selector: 'app-css-resets',
   standalone: true,
-  imports: [NgStyle, NgClass, Playground, PlaygroundToggle, InfoBlock, CodeBlock],
+  imports: [NgStyle, Playground, PlaygroundToggle, InfoBlock, CodeBlock, CheatSheet],
   templateUrl: './css-resets.html',
   styleUrl: './css-resets.scss',
 })
 export class CssResets {
+  protected readonly cheatSheetItems: CheatSheetItem[] = [
+    {
+      property: 'box-sizing: border-box',
+      values: '*, *::before, *::after',
+      description: 'Включает padding и border в указанную ширину и высоту элемента.',
+      example: `*, *::before, *::after {\n  box-sizing: border-box;\n}`,
+    },
+    {
+      property: 'margin: 0',
+      values: 'body, h1..h6, p, ul, ol',
+      description: 'Убирает встроенные внешние отступы браузера для предсказуемого ритма верстки.',
+      example: `body, h1, h2, h3, p, ul, ol {\n  margin: 0;\n}`,
+    },
+    {
+      property: 'list-style: none',
+      values: 'ul, ol (или [role="list"])',
+      description: 'Удаляет стандартные маркеры и нумерацию у списков.',
+      example: `ul[role="list"], ol[role="list"] {\n  list-style: none;\n  padding: 0;\n}`,
+    },
+    {
+      property: 'img { display: block; max-width: 100%; }',
+      values: 'img, svg, picture, video',
+      description: 'Убирает зазор под строчной картинкой (baseline gap) и не даёт ей вылезти за пределы контейнера.',
+      example: `img, svg {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}`,
+    },
+    {
+      property: 'font: inherit',
+      values: 'button, input, textarea, select',
+      description: 'Заставляет элементы форм наследовать шрифт страницы вместо системного шрифта ОС.',
+      example: `button, input, textarea, select {\n  font: inherit;\n}`,
+    },
+  ];
+
+  protected readonly presets: PlaygroundPreset[] = [
+    { id: 'browser-default', label: 'Браузер по умолчанию', description: 'Стили User Agent без сбросов' },
+    { id: 'minimal-reset', label: 'Минимальный сброс', description: 'Только box-sizing и margin: 0' },
+    { id: 'full-modern-reset', label: 'Полный Modern Reset', description: 'Все современные сбросы активны' },
+  ];
+
+  protected readonly activePresetId = signal<string | null>('full-modern-reset');
+
   // Настройки сброса по умолчанию (активные современные правила)
   protected readonly boxSizing = signal<'border-box' | 'content-box'>('border-box');
   protected readonly bodyMargin = signal<'0' | 'default'>('0');
@@ -49,6 +91,7 @@ export class CssResets {
         'box-sizing': this.boxSizing(),
         background: 'none',
         border: 'none',
+        color: 'var(--gray-900)',
         padding: '0',
         font: 'inherit',
         cursor: 'pointer',
@@ -118,6 +161,35 @@ img, svg {
 
     return rules.length > 0 ? rules.join('\n\n') : '/* Сбросы не выбраны */';
   });
+
+  // ЭТАЛОННЫЙ СОВРЕМЕННЫЙ СБРОС СТИЛЕЙ (PRODUCTION-READY RESET 2026)
+  // Объединяет лучшие подходы с сохранением доступности и баг-фиксами
+  protected applyPreset(presetId: string): void {
+    this.activePresetId.set(presetId);
+    if (presetId === 'browser-default') {
+      this.boxSizing.set('content-box');
+      this.bodyMargin.set('default');
+      this.listStyle.set('default');
+      this.buttonStyle.set('default');
+      this.imgBehavior.set('inline');
+    } else if (presetId === 'minimal-reset') {
+      this.boxSizing.set('border-box');
+      this.bodyMargin.set('0');
+      this.listStyle.set('default');
+      this.buttonStyle.set('default');
+      this.imgBehavior.set('inline');
+    } else if (presetId === 'full-modern-reset') {
+      this.boxSizing.set('border-box');
+      this.bodyMargin.set('0');
+      this.listStyle.set('none');
+      this.buttonStyle.set('reset');
+      this.imgBehavior.set('block');
+    }
+  }
+
+  protected resetPlayground(): void {
+    this.applyPreset('full-modern-reset');
+  }
 
   // ЭТАЛОННЫЙ СОВРЕМЕННЫЙ СБРОС СТИЛЕЙ (PRODUCTION-READY RESET 2026)
   // Объединяет лучшие подходы с сохранением доступности и баг-фиксами

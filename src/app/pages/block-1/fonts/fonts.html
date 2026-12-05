@@ -1,16 +1,31 @@
 <div class="topic-container">
 
   <header class="topic-header">
-    <h1>6. Шрифты (font-family, font-weight, @font-face)</h1>
+    <h1>8. Шрифты и типографика (@font-face, line-height)</h1>
     <p class="lead">Типографика определяет характер интерфейса и удобство восприятия информации. CSS позволяет гибко настраивать размеры шрифтов, насыщенность начертания, интервалы, а также импортировать уникальные гарнитуры с помощью правила @font-face.</p>
   </header>
+
+  <section class="topic-section">
+    <app-cheat-sheet
+      title="Шпаргалка по шрифтам и типографике"
+      [items]="cheatSheetItems"
+    ></app-cheat-sheet>
+  </section>
 
   <!-- Интерактивная песочница -->
   <section class="topic-section">
     <h2>Интерактивная песочница</h2>
     <p>Настраивайте параметры шрифта на пульте управления. Наблюдайте, как изменение высоты строки и межбуквенного интервала влияет на визуальную плотность и читаемость текстового блока.</p>
 
-    <app-playground [code]="generatedCss()" theme="primary">
+    <app-playground
+      [code]="generatedCss()"
+      theme="primary"
+      [presets]="presets"
+      [activePresetId]="activePresetId()"
+      [showReset]="true"
+      (presetSelect)="applyPreset($event)"
+      (reset)="resetPlayground()"
+    >
       
       <!-- СЛОТ КОНТРОЛЛЕРОВ (ПУЛЬТ УПРАВЛЕНИЯ) -->
       <div controls>
